@@ -2,14 +2,14 @@
 
 **Date:** December 29, 2026
 
-**To:** Editor-in-Chief  
-*IEEE Transactions on Artificial Intelligence* (or *IEEE Transactions on Services Computing* / *IEEE Intelligent Systems*)
+**To:** Prof. Jun Wang, Editor-in-Chief  
+*IEEE Transactions on Artificial Intelligence*
 
-**Subject:** Manuscript Submission — *"TransactAgent: Risk-Bounded Transactional Semantics, Bipartite State-Context Causal Provenance, and Provable Rollback for Concurrent Multi-Agent Enterprise Systems"*
+**Subject:** Manuscript Submission — *"TransactAgent: Risk-Bounded Transactional Semantics, Bipartite State-Context Causal Lineage, and Provable Rollback for Concurrent Multi-Agent Enterprise Systems"*
 
 Dear Editor-in-Chief,
 
-Please find enclosed our original research manuscript titled **"TransactAgent: Risk-Bounded Transactional Semantics, Bipartite State-Context Causal Provenance, and Provable Rollback for Concurrent Multi-Agent Enterprise Systems"** for consideration for publication as a Regular Paper.
+Please find enclosed our original research manuscript titled **"TransactAgent: Risk-Bounded Transactional Semantics, Bipartite State-Context Causal Lineage, and Provable Rollback for Concurrent Multi-Agent Enterprise Systems"** for consideration for publication as a Research Article.
 
 ### Scientific Motivation and Novelty
 Autonomous Large Language Model (LLM) multi-agent systems are rapidly transitioning from read-only assistants to active workflow executors across Enterprise Resource Planning (ERP), financial settlement, and healthcare information management systems (HIMS). However, non-deterministic LLM tool invocations frequently collide with strict operational invariants. Existing agentic frameworks lack transactional state isolation, and even recent reactive Saga adaptations for LLMs leave concurrent workflows exposed to poisoned natural-language memories across sibling agents and irreversible external side effects.
