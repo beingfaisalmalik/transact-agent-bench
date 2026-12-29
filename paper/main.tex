@@ -103,7 +103,7 @@ Most closely related to our work is SagaLLM \cite{chang2025sagallm}, which adapt
 \subsection{Enterprise State, Invariants, and Heterogeneous Tools}
 Consider an enterprise environment comprising a shared mutable state store $\mathcal{S}$ over keyed domain entities $\mathcal{K} = \{k_1, \dots, k_D\}$ and a set of $M$ concurrent autonomous agents $\mathcal{A}_{\mathrm{ag}} = \{A_1, \dots, A_M\}$. Each agent $A_m$ maintains an evolving natural language prompt context buffer $C_m^{(t)} = \langle z_1, z_2, \dots, z_r \rangle$, where each context span $z_j$ encodes task instructions, inter-agent messages, or observations read from the store $\mathcal{S}$.
 
-A conjunction of $L$ deterministic domain invariants governs the correctness of the enterprise domain as described in Eq.~(\ref{eq:invariants}).
+A conjunction of $L$ deterministic domain invariants governs the correctness of the enterprise domain, as described in Eq.~(\ref{eq:invariants}).
 \begin{equation}
     \Phi(S) \triangleq \bigwedge_{\ell=1}^{L} \phi_\ell(S) \in \{\mathrm{True}, \mathrm{False}\}.
     \label{eq:invariants}
@@ -343,12 +343,12 @@ In contrast, \textsc{TransactAgent} achieved \textbf{96.31\% VCR with 0.55\% sta
 \begin{figure*}[!t]
 \centering
 \includegraphics[width=0.96\textwidth]{figures/fig3_fault_robustness.pdf}
-\caption{Robustness sweep across per-step agent tool hallucination probabilities $p_f \in [0.05, 0.40]$, where shaded bands denote 95\% confidence intervals: (a) Valid Branch Completion Rate (VCR\%) and (b) Irreversible Safety Violation Rate (ISVR\%). Even under severe 0.40 fault rates, \textsc{TransactAgent} sustains 93.15\% VCR and 0.00\% ISVR.}
+\caption{Robustness sweep across per-step agent tool hallucination probabilities $p_f \in [0.05, 0.40]$, where shaded bands denote 95\% confidence intervals: (a) valid branch completion rate (VCR\%) and (b) irreversible safety violation rate (ISVR\%). Even under severe 0.40 fault rates, \textsc{TransactAgent} sustains 93.15\% VCR and 0.00\% ISVR.}
 \label{fig:fault_robustness}
 \end{figure*}
 
 \begin{table}[!t]
-\caption{Component-Wise Ablation Study on the TransactAgent-Bench Suite Across 1,800 Episodes and Five Seeds}
+\caption{Component-Wise Ablation Study on the TransactAgent-Bench Suite across 1,800 Episodes and Five Seeds}
 \label{tab:ablation}
 \centering
 \setlength{\tabcolsep}{3.4pt}
@@ -405,7 +405,7 @@ Fig.~\ref{fig:scalability} measures the empirical wall-clock execution time of M
 \label{sec:discussion}
 
 \subsection{Production Integration in Enterprise Stacks}
-We designed \textsc{TransactAgent} as a model-agnostic transactional middleware layer compatible with standard tool-calling interfaces, including Model Context Protocol servers, LangGraph state machines, and enterprise ERP RPC layers such as Odoo, SAP, and FHIR HIMS endpoints. In practice, registering a tool requires annotating its read and write entity keys $(R_a, W_a)$, reversibility class $\kappa(a)$, and inverse compensating endpoint $f_a^{-1}$ for finite unwind costs or a shadow validator for noncompensable barriers. Context sanitation integrates cleanly with structured message-history arrays by tagging tool-observation messages with lineage span identifiers and filtering deactivated spans before the next LLM prompt assembly, requiring no model weight access or fine-tuning.
+We designed \textsc{TransactAgent} as a model-agnostic transactional middleware layer compatible with standard tool-calling interfaces, including Model Context Protocol servers, LangGraph state machines, and enterprise ERP RPC layers such as Odoo, SAP, and FHIR HIMS endpoints. In practice, registering a tool requires annotating its read and write entity keys $(R_a, W_a)$, reversibility class $\kappa(a)$, and inverse compensating endpoint $f_a^{-1}$ for finite unwind costs or a shadow validator for noncompensable barriers. Context sanitation integrates cleanly with structured message-history arrays by tagging tool-observation messages with lineage span identifiers and filtering deactivated spans before constructing the next prompt without requiring model weight access or fine-tuning.
 
 \subsection{Threats to Validity and Limitations}
 First, regarding \emph{construct validity}, TransactAgent-Bench models LLM epistemic uncertainty and tool-parameter faults via controlled stochastic distributions calibrated to empirical semantic-entropy \cite{farquhar2024detecting} and tool-risk \cite{ruan2024toolemu} profiles. While controlled simulation enables exact seed-matched reproducibility across more than 10,800 total method-episodes and isolates transactional mechanics from provider API drift, evaluating \textsc{TransactAgent} across live heterogeneous foundation models with real-time semantic-entropy sampling remains an important direction for deployment studies. Second, Theorem~\ref{thm:safety} guarantees zero irreversible violations with respect to \emph{formalized deterministic domain invariants} $\Phi(S)$; semantic errors that satisfy all algebraic, schema, and conservation invariants---such as shipping a valid SKU that matches budget constraints while misinterpreting ambiguous user intent---remain bounded by the calibrated threshold $\tau + \epsilon_u$ rather than eliminated deterministically. Third, domain architects must explicitly classify external read-only APIs with covert side effects within the high-cost or irreversible tool categories.
