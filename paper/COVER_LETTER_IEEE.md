@@ -22,7 +22,7 @@ This manuscript makes four novel contributions:
 
 ### Ethical and Submission Declarations
 - This manuscript is original, has not been published previously, and is not currently under consideration for publication elsewhere (aside from an optional preprint archive policy compliant with IEEE guidelines).
-- All experimental software, simulation scripts, random seeds, and figure generation pipelines (`TransactAgent-Bench`) are openly documented for full reproducibility.
+- All experimental software, simulation scripts, random seeds, and figure generation pipelines (`TransactAgent-Bench`) are openly available at https://github.com/beingfaisalmalik/transact-agent-bench for full reproducibility.
 - The author declares no competing financial conflicts of interest.
 
 Thank you very much for your time and consideration of our manuscript. We look forward to the reviewers' constructive feedback.
