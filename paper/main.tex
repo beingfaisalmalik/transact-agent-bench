@@ -15,6 +15,7 @@
 \newtheorem{lemma}{Lemma}
 
 \begin{document}
+\bstctlcite{IEEEexample:BSTcontrol}
 
 \title{TransactAgent: Risk-Bounded Transactional Semantics, Bipartite State-Context Causal Lineage, and Provable Rollback for Concurrent Multi-Agent Enterprise Systems}
 
@@ -27,6 +28,9 @@
 Autonomous large language model (LLM) multi-agent systems increasingly execute multi-step operational workflows across enterprise resource planning (ERP), financial treasury, and healthcare information management systems (HIMS). However, existing agent orchestration frameworks lack formal transactional isolation and heterogeneous side-effect control. Even recent reactive Saga adaptations for LLMs remain vulnerable to three fundamental failure modes in concurrent settings: (i) \emph{In-Context Semantic Dirty Reads (ICSDR)}, where rolling back external database state leaves sibling agents holding poisoned natural language observations inside persistent prompt context windows; (ii) \emph{premature execution of noncompensable irreversible external tool calls} under confident hallucinations; and (iii) \emph{coarse full-workflow aborts} that destroy valid concurrent branches. We present \textsc{TransactAgent}, a transactional runtime and formal state-context calculus for concurrent multi-agent enterprise systems. \textsc{TransactAgent} maintains a dynamic bipartite state-context causal lineage graph $\mathcal{G}_{\mathrm{SC}}$ that unifies storage mutations and cross-agent prompt-context read lineage. Before externalizing actions, an \emph{Epistemic Risk-Blast Gate (ERBG)} couples semantic uncertainty with causal fan-out and action reversibility costs, routing irreversible operations through a \emph{two-phase irreversible staging (2PIS)} invariant barrier. Upon runtime fault detection, \emph{MinCut-Rollback} executes linear-time $O(|\mathcal{V}|+|\mathcal{E}|)$ reverse-topological compensation over the minimal causal slice while surgically sanitizing tainted context spans across concurrent agents, followed by \emph{constraint-guided counterfactual replay (CGCR)}. We prove two formal safety and rollback-completeness theorems and evaluate \textsc{TransactAgent} on the TransactAgent-Bench suite across 1,800 concurrent multi-agent episodes comprising 5,400 subworkflows across ERP, financial settlement, and clinical HIMS domains. \textsc{TransactAgent} achieves a 96.31\% valid completion rate, outperforming reactive Saga baselines by 57.25 percentage points while reducing residual state corruption from 47.56\%--94.72\% to 0.00\%, irreversible safety violations to 0.00\%, and unwind costs by 88.2\% with under 2~ms of coordination overhead.
 \end{abstract}
 
+\par\addvspace{0.5\baselineskip}
+{\footnotesize\bfseries\indent Impact Statement---Autonomous artificial intelligence agents are rapidly moving from conversational assistants to active workflow executors in banking, clinical healthcare, and enterprise resource planning. Existing agent frameworks treat external tool calls as isolated text generations without formal state-consistency guarantees; consequently, a single model confabulation mid-workflow can trigger irreversible financial transfers, corrupted clinical orders, or poisoned working memories across collaborating agents. \textsc{TransactAgent} bridges classical distributed transaction theory and stochastic language-model orchestration through a unified state-context causal calculus. By tracking dependencies simultaneously across external databases and internal agent prompt memories while gating noncompensable actions behind epistemic risk budgets and two-phase invariant barriers, the framework eliminates deterministic irreversible violations and cross-agent dirty reads at sub-2-millisecond overhead. This work provides both provable multi-agent safety guarantees and a practical, model-agnostic control plane for deploying trustworthy autonomous systems in regulated enterprise environments.\par}
+
 \begin{IEEEkeywords}
 Autonomous LLM agents, multi-agent systems, transactional semantics, Saga compensation, causal lineage, semantic uncertainty, enterprise workflow automation.
 \end{IEEEkeywords}
@@ -38,7 +42,7 @@ Despite rapid progress in tool-calling accuracy \cite{patil2024gorilla, qin2024t
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.98\textwidth]{figures/fig1_architecture.pdf}
+\includegraphics[width=0.92\textwidth]{figures/fig1_architecture.pdf}
 \caption{System architecture of \textsc{TransactAgent}. Concurrent LLM agents propose state-mutating tool calls $a_t$ evaluated pre-commit by the Epistemic Risk-Blast Gate (ERBG). Noncompensable tools with infinite unwind cost $\kappa=\infty$ traverse two-phase irreversible staging (2PIS) gated by deterministic domain invariants $\Phi(S')$. All storage mutations $\mathcal{V}_S$ and cross-agent prompt reads $\mathcal{V}_C$ are tracked in the Bipartite Causal Lineage DAG $\mathcal{G}_{\mathrm{SC}}$, enabling surgical MinCut-rollback, prompt-context sanitation, and constraint-guided counterfactual replay (CGCR).}
 \label{fig:architecture}
 \end{figure*}
@@ -316,7 +320,7 @@ Pessimistic-2PL \cite{gray1981transaction} & $37.41 \pm 2.57^\dagger$ & $48.33 \
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig2_cross_domain_performance.pdf}
+\includegraphics[width=0.91\textwidth]{figures/fig2_cross_domain_performance.pdf}
 \caption{Domain-stratified evaluation on ERP-O2C, Fin-Settle, and HIMS-Care across five seeds and 600 episodes per domain: (a) Valid Branch Completion Rate (VCR\%) and (b) Residual State Corruption Rate (RSCR\%). \textsc{TransactAgent} achieves 94.50\%--99.89\% VCR with 0.00\% RSCR across all three enterprise domains.}
 \label{fig:cross_domain}
 \end{figure*}
@@ -342,7 +346,7 @@ In contrast, \textsc{TransactAgent} achieved \textbf{96.31\% VCR with 0.55\% sta
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig3_fault_robustness.pdf}
+\includegraphics[width=0.91\textwidth]{figures/fig3_fault_robustness.pdf}
 \caption{Robustness sweep across per-step agent tool hallucination probabilities $p_f \in [0.05, 0.40]$, where shaded bands denote 95\% confidence intervals: (a) valid branch completion rate (VCR\%) and (b) irreversible safety violation rate (ISVR\%). Even under severe 0.40 fault rates, \textsc{TransactAgent} sustains 93.15\% VCR and 0.00\% ISVR.}
 \label{fig:fault_robustness}
 \end{figure*}
@@ -370,7 +374,7 @@ w/o CGCR & 90.48 & 0.56 & 0.00 & 2.67 & 0.020 \\
 
 \begin{figure*}[!t]
 \centering
-\includegraphics[width=0.96\textwidth]{figures/fig4_ablation_and_tau.pdf}
+\includegraphics[width=0.91\textwidth]{figures/fig4_ablation_and_tau.pdf}
 \caption{Diagnostic analysis of \textsc{TransactAgent} mechanisms: (a) Component-wise ablation study isolating ERBG, 2PIS, context sanitation, MinCut-rollback, and CGCR; (b) Pareto sensitivity across the Epistemic Risk-Blast Gate threshold $\tau \in [0.12, 0.90]$, highlighting the optimal operating regime around 0.28.}
 \label{fig:ablation_tau}
 \end{figure*}
@@ -394,7 +398,7 @@ Fig.~\ref{fig:ablation_tau}(b) examines sensitivity to the ERBG threshold across
 \subsection{Bipartite Lineage Graph Scalability}
 \begin{figure}[!t]
 \centering
-\includegraphics[width=0.95\columnwidth]{figures/fig5_scalability.pdf}
+\includegraphics[width=0.88\columnwidth]{figures/fig5_scalability.pdf}
 \caption{Empirical wall-clock rollback and context-purge latency of Algorithm~1 across bipartite lineage graph sizes $|\mathcal{V}_S \cup \mathcal{V}_C| \in [24, 960]$ over 80 timed trials per scale after warmup, confirming linear scaling.}
 \label{fig:scalability}
 \end{figure}
