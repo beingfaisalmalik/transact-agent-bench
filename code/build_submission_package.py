@@ -289,6 +289,12 @@ def main() -> None:
                 zf.write(os.path.join(base_dir, "results", fn), f"results/{fn}")
         zf.write(os.path.join(base_dir, "README.md"), "README.md")
 
+    # 7. Copy standalone references.bib and PNG figures for optional portal slots
+    shutil.copy2(os.path.join(paper_dir, "references.bib"), os.path.join(out_dir, "7_references.bib"))
+    for fn in sorted(os.listdir(os.path.join(paper_dir, "figures"))):
+        if fn.endswith(".png"):
+            shutil.copy2(os.path.join(paper_dir, "figures", fn), os.path.join(out_dir, f"8_{fn}"))
+
     print("SUBMISSION_PACKAGE_READY:")
     for fn in sorted(os.listdir(out_dir)):
         sz_kb = os.path.getsize(os.path.join(out_dir, fn)) / 1024.0
