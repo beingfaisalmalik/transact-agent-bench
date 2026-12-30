@@ -317,6 +317,7 @@ Pessimistic-2PL \cite{gray1981transaction} & $37.41 \pm 2.57^\dagger$ & $48.33 \
 \bottomrule
 \end{tabular}%
 }
+\vspace{-6pt}
 \end{table*}
 
 \begin{figure*}[!t]
@@ -405,6 +406,7 @@ Fig.~\ref{fig:ablation_tau}(b) examines sensitivity to the ERBG threshold across
 \includegraphics[width=0.88\columnwidth]{figures/fig5_scalability.pdf}
 \caption{Empirical wall-clock rollback and context-purge latency of Algorithm~1 across bipartite lineage graph sizes $|\mathcal{V}_S \cup \mathcal{V}_C| \in [24, 960]$ over 80 timed trials per scale after warmup, confirming linear scaling.}
 \label{fig:scalability}
+\vspace{-8pt}
 \end{figure}
 
 Fig.~\ref{fig:scalability} measures the empirical wall-clock execution time of MinCut-Rollback and context sanitation as the bipartite lineage graph scales from 24 vertices and 17 edges to 960 vertices and 953 edges. Mean latency scales linearly from 0.048~ms at 24 vertices to 0.511~ms at 960 vertices, with a 95th percentile of 0.934~ms remaining below 1.0~ms, confirming Proposition~\ref{prop:complexity}. Because typical LLM inference turns require 500--3,000~ms, \textsc{TransactAgent}'s transactional control plane adds less than 0.2\% end-to-end runtime overhead.
