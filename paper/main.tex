@@ -45,6 +45,7 @@ Despite rapid progress in tool-calling accuracy \cite{patil2024gorilla, qin2024t
 \includegraphics[width=0.92\textwidth]{figures/fig1_architecture.pdf}
 \caption{System architecture of \textsc{TransactAgent}. Concurrent LLM agents propose state-mutating tool calls $a_t$ evaluated pre-commit by the Epistemic Risk-Blast Gate (ERBG). Noncompensable tools with infinite unwind cost $\kappa=\infty$ traverse two-phase irreversible staging (2PIS) gated by deterministic domain invariants $\Phi(S')$. All storage mutations $\mathcal{V}_S$ and cross-agent prompt reads $\mathcal{V}_C$ are tracked in the Bipartite Causal Lineage DAG $\mathcal{G}_{\mathrm{SC}}$, enabling surgical MinCut-rollback, prompt-context sanitation, and constraint-guided counterfactual replay (CGCR).}
 \label{fig:architecture}
+\vspace{-7pt}
 \end{figure*}
 
 Classical database concurrency control mechanisms, such as strict two-phase locking (2PL) and two-phase commit (2PC) \cite{gray1981transaction, berenson1995critique}, remain ill-suited to multi-agent LLM workflows because multi-turn reasoning spans seconds to minutes and frequently invokes external third-party APIs that do not expose distributed lock interfaces. While the classical Saga pattern \cite{garciamolina1987sagas} and its recent adaptation to LLM planning, SagaLLM \cite{chang2025sagallm}, introduce post-hoc compensating actions, reactive Saga coordination alone leaves three critical failure modes unresolved in concurrent multi-agent execution.
@@ -323,6 +324,7 @@ Pessimistic-2PL \cite{gray1981transaction} & $37.41 \pm 2.57^\dagger$ & $48.33 \
 \includegraphics[width=0.91\textwidth]{figures/fig2_cross_domain_performance.pdf}
 \caption{Domain-stratified evaluation on ERP-O2C, Fin-Settle, and HIMS-Care across five seeds and 600 episodes per domain: (a) Valid Branch Completion Rate (VCR\%) and (b) Residual State Corruption Rate (RSCR\%). \textsc{TransactAgent} achieves 94.50\%--99.89\% VCR with 0.00\% RSCR across all three enterprise domains.}
 \label{fig:cross_domain}
+\vspace{-7pt}
 \end{figure*}
 
 \subsection{Experimental Baselines and Evaluation Protocol}
@@ -349,6 +351,7 @@ In contrast, \textsc{TransactAgent} achieved \textbf{96.31\% VCR with 0.55\% sta
 \includegraphics[width=0.91\textwidth]{figures/fig3_fault_robustness.pdf}
 \caption{Robustness sweep across per-step agent tool hallucination probabilities $p_f \in [0.05, 0.40]$, where shaded bands denote 95\% confidence intervals: (a) valid branch completion rate (VCR\%) and (b) irreversible safety violation rate (ISVR\%). Even under severe 0.40 fault rates, \textsc{TransactAgent} sustains 93.15\% VCR and 0.00\% ISVR.}
 \label{fig:fault_robustness}
+\vspace{-7pt}
 \end{figure*}
 
 \begin{table}[!t]
@@ -377,6 +380,7 @@ w/o CGCR & 90.48 & 0.56 & 0.00 & 2.67 & 0.020 \\
 \includegraphics[width=0.91\textwidth]{figures/fig4_ablation_and_tau.pdf}
 \caption{Diagnostic analysis of \textsc{TransactAgent} mechanisms: (a) Component-wise ablation study isolating ERBG, 2PIS, context sanitation, MinCut-rollback, and CGCR; (b) Pareto sensitivity across the Epistemic Risk-Blast Gate threshold $\tau \in [0.12, 0.90]$, highlighting the optimal operating regime around 0.28.}
 \label{fig:ablation_tau}
+\vspace{-7pt}
 \end{figure*}
 
 \subsection{Robustness Under Escalating Hallucination Rates}
